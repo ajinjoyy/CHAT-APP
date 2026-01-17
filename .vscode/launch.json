@@ -1,0 +1,19 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Server",
+            "request": "launch",
+            "mainClass": "server.Server",
+            "projectName": "ChatApp_f3b74fdd"
+        },
+        {
+            "type": "java",
+            "name": "Launch MainApp",
+            "request": "launch",
+            "mainClass": "MainApp",
+            "vmArgs":  "--module-path lib/javafx-sdk-21.0.2/lib --add-modules javafx.controls,javafx.fxml"
+
+        }
+    ]
+}

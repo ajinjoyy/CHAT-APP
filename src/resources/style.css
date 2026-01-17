@@ -1,0 +1,58 @@
+/* General Colors */
+.root {
+    -fx-base: #2f3136;
+    -fx-control-inner-background: #36393f;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    -fx-background-color: #202225;
+    -fx-padding: 15;
+}
+
+.sidebar-label {
+    -fx-text-fill: #8e9297;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.user-list {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #dcddde;
+}
+
+/* Chat Area Styling */
+.chat-container {
+    -fx-background-color: #36393f;
+}
+
+.chat-area {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-text-fill: #dcddde;
+    -fx-border-color: transparent;
+    -fx-background-color: #2f3136;
+}
+
+/* Input Field Styling */
+.input-field {
+    -fx-background-color: #40444b;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #72767d;
+    -fx-background-radius: 5;
+    -fx-padding: 10;
+}
+
+/* Button Styling */
+.send-button {
+    -fx-background-color: #5865f2;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 10 20;
+}
+
+.send-button:hover {
+    -fx-background-color: #4752c4;
+}
