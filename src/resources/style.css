@@ -11,28 +11,17 @@
 }
 
 .sidebar-label {
-    -fx-text-fill: #8e9297;
+    -fx-text-fill: #9232ff;
     -fx-font-weight: bold;
     -fx-font-size: 12px;
 }
 
-.user-list {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-text-fill: #dcddde;
-}
-
-/* Chat Area Styling */
-.chat-container {
-    -fx-background-color: #36393f;
-}
-
 .chat-area {
     -fx-font-family: "Segoe UI", sans-serif;
-    -fx-font-size: 14px;
+    -fx-font-size: 25px;
     -fx-text-fill: #dcddde;
     -fx-border-color: transparent;
-    -fx-background-color: #2f3136;
+    -fx-background-color: #000e30;
 }
 
 /* Input Field Styling */
@@ -46,7 +35,7 @@
 
 /* Button Styling */
 .send-button {
-    -fx-background-color: #5865f2;
+    -fx-background-color: #9232ff;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-cursor: hand;
@@ -54,5 +43,26 @@
 }
 
 .send-button:hover {
-    -fx-background-color: #4752c4;
+    -fx-background-color: #7700ff;
+}
+.chat-container {
+    -fx-background-color: #292b2d; /* Deep Navy - better for eyes than pure black */
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: #3c3e40; /* Subtle border for the chat area */
+}
+
+.text-flow {
+    -fx-background-color: transparent;
+    -fx-padding: 10px;
+}
+
+.user-list {
+    -fx-background-color: #2a2d30;
+    -fx-control-inner-background: #515253;
+    -fx-text-fill: #E0E0E0;
+    -fx-border-color: transparent;
 }

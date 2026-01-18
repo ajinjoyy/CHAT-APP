@@ -4,6 +4,10 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.*;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
@@ -15,6 +19,17 @@ public class Server implements Runnable {
     private ServerSocket server;
     private boolean done = false;
     private ExecutorService pool;
+    private Queue <String> availablecolours=new ArrayDeque<>(Arrays.asList(
+    "#4e8dec", "#ccdb25", "#8b2c2c", "#0b9376",
+    "#53047b", "#06D6A0", "#9e1f98", "#b3a61d",
+    "#0077B6", "#3A86FF", "#8338EC", "#a3760c",
+    "#77ff4d", "#F72585", "#f49090", "#ADB5BD",
+    "#CED4DA", "#1b7eb7", "#E5E5E5", "#355e34"
+));
+private ConcurrentHashMap<String,String> assignedcolor =new ConcurrentHashMap<>();
+private String defaultcolor="#e1ad04ef";
+private String systemmessage="#bc0000";
+private String usernotfound="#12006b";
 
     public Server() {
         connections = new ConcurrentHashMap<>();
@@ -39,6 +54,12 @@ public class Server implements Runnable {
             // TODO
         }
 
+    }
+    //assign color to user, better readablity for users
+    public void assignColor(String nickname){
+        String colorchosen=availablecolours.poll();
+        assignedcolor.put(nickname,colorchosen);
+        availablecolours.add(colorchosen);
     }
 
     public void makeConnection(String nickname, ConnectionHandler connection) {
@@ -103,7 +124,9 @@ public class Server implements Runnable {
         
         System.out.println("the nickname entered: " + nickname);
         makeConnection(nickname, this);
-        broadCast("[System]: " + nickname + " joined the chat!");
+        assignColor(nickname);
+        String formattedMessage = "[MSG] " + systemmessage + " | " +"[System]: " + nickname + " | " + " joined the chat!";
+        broadCast(formattedMessage);
         broadCastUserList();
 
         String message;
@@ -116,13 +139,15 @@ public class Server implements Runnable {
                     removeConnection(oldName);
                     nickname = messageSplit[1];
                     makeConnection(nickname, this);
-                    broadCast("[System]: " + oldName + " renamed to " + nickname);
+                    assignColor(nickname);
+                    String formattMessage = "[MSG] " + systemmessage + " | " +"[System]: " + oldName + " renamed to "+ " | " + nickname;
+                    broadCast(formattMessage);
                     broadCastUserList();
                 }
             } 
             // 2. Handle Quitting
             else if (message.startsWith("/quit")) {
-                broadCast("[System]: " + nickname + " just left");
+                broadCast( "[MSG] " + systemmessage + " | "+"[System]: " + nickname + " just left"+ " | " + "Bye,bye "+nickname);
                 removeConnection(nickname);
                 broadCastUserList();
                 shutdown();
@@ -137,19 +162,20 @@ public class Server implements Runnable {
 
                     ConnectionHandler targetHandler = connections.get(targetName);
                     if (targetHandler != null) {
-                        targetHandler.sendMessage("[Private from " + nickname + "]: " + privatemsg);
-                        this.sendMessage("[Private to " + targetName + "]: " + privatemsg);
+                        targetHandler.sendMessage("[MSG "+defaultcolor+" | " +"[Private from " + nickname + "]: "+ " | "+ privatemsg);
+                        this.sendMessage("[MSG "+defaultcolor+" | " +"[Private to " + targetName + "]: " +  " | "+privatemsg);
                     } else {
-                        this.sendMessage("[System]: User " + targetName + " not found.");
+                        this.sendMessage("[MSG "+usernotfound+" | "+"[System]: User " + targetName + " not found."+" | "+"make sure you typed name correctly");
                     }
                 } else {
-                    this.sendMessage("[System]: Usage: /msg <nickname> <message>");
+                    this.sendMessage("[MSG "+systemmessage+" | "+"[System]: Usage: /msg <nickname> <message>"+" | "+"make sure you typed name correctly");
                 }
             } 
             // 4. Handle Regular Broadcast (Default)
             else {
-                String formattedMessage = nickname + ": " + message;
-                broadCast(formattedMessage);
+                String color=assignedcolor.get(nickname);
+                String broadmessage = "[MSG] " + color + " | " + nickname + " | " + message;
+                broadCast(broadmessage);
             }
         }
     } catch (IOException e) {

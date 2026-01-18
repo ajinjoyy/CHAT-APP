@@ -17,7 +17,7 @@ public class Client implements Runnable {
     private int port;
 
     public Client(String ip, int port, Chatcontroller gui) {
-        this.guiController = gui; 
+        this.guiController = gui;
         this.ip = ip;
         this.port = port;
     }
@@ -34,11 +34,27 @@ public class Client implements Runnable {
             while (!done && (reply = in.readLine()) != null) {
                 // Instead of System.out.println, we send the message to the UI
 
-                if (reply.startsWith("[USERLIST]")){
-                    String names=reply.replace("[USERLIST] ", "");
+                if (reply.startsWith("[USERLIST]")) {
+                    String names = reply.replace("[USERLIST] ", "");
                     guiController.updateUserList(names);
+                } else if (reply.startsWith("[MSG]")) {
+                    String cleanReply = reply.replace("[MSG] ", "");
+
+                    // 2. Split into 3 parts: Color, Name, and everything else (the Message)
+                    String[] parts = cleanReply.split(" \\| ", 3);
+
+                    if (parts.length == 3) {
+                        String color = parts[0];
+                        String name = parts[1];
+                        String content = parts[2];
+                        guiController.appendMessage(color, name, content);
+                    }
+
+                
+                }else{
+                    
+                    guiController.appendMessage(reply, reply, reply);
                 }
-                else guiController.appendMessage(reply);
             }
         } catch (IOException e) {
             shutdown();
@@ -55,9 +71,12 @@ public class Client implements Runnable {
     public void shutdown() {
         done = true;
         try {
-            if (in != null) in.close();
-            if (out != null) out.close();
-            if (client != null && !client.isClosed()) client.close();
+            if (in != null)
+                in.close();
+            if (out != null)
+                out.close();
+            if (client != null && !client.isClosed())
+                client.close();
         } catch (IOException e) {
             // Ignore during cleanup
         }
